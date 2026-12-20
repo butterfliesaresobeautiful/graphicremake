@@ -1,0 +1,20 @@
+digraph plan {
+graph [bgcolor="white" nodesep=0.32 ranksep=0.32 pad=0.12]
+node [shape=box fontname="DejaVu Sans" fontsize=13 color="#172b40" margin="0.18,0.09"]
+edge [fontname="DejaVu Sans" fontsize=11 arrowsize=0.75 color="#172b40"]
+start [label="Начало" shape=oval]
+end [label="Конец" shape=oval]
+a [shape=box label="Фон, центр, ширина или радиус"]
+b [shape=diamond label="Строится окружность?"]
+c [shape=box label="Задать дугу от 0° до 360°"]
+d [shape=box label="Вычислить A, B, C и три дуги по 60°"]
+e [shape=box label="Получить четыре маски контура"]
+f [shape=box label="Подсчитать совпадения и различия"]
+g [shape=box label="Вывести и сохранить результаты"]
+start -> a -> b
+b -> c [label="да"]
+b -> d [label="нет"]
+c -> e
+d -> e
+e -> f -> g -> end
+}

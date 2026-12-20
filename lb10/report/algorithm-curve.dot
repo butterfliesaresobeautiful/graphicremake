@@ -1,0 +1,26 @@
+digraph plan {
+graph [bgcolor="white" nodesep=0.32 ranksep=0.32 pad=0.12]
+node [shape=box fontname="DejaVu Sans" fontsize=13 color="#172b40" margin="0.18,0.09"]
+edge [fontname="DejaVu Sans" fontsize=11 arrowsize=0.75 color="#172b40"]
+start [label="Начало" shape=oval]
+end [label="Конец" shape=oval]
+a [shape=box label="Разделить список вершин на сегменты"]
+b [shape=diamond label="Последний сегмент полон?"]
+c [shape=box label="Повысить степень с сохранением формы"]
+d [shape=box label="Вычислить B(k/N) для всех сегментов"]
+e [shape=box label="Взять вершины выбранного сегмента"]
+f [shape=diamond label="Осталось более одной точки?"]
+g [shape=box label="Интерполировать пары соседей при t"]
+h [shape=box label="Записать очередной уровень"]
+i [shape=box label="Получить B(t) и две уточнённые ломаные"]
+j [shape=box label="Вывести кривую и выбранный этап"]
+start -> a -> b
+b -> c [label="нет"]
+c -> b
+b -> d [label="да"]
+d -> e -> f
+f -> g [label="да"]
+g -> h -> f
+f -> i [label="нет"]
+i -> j -> end
+}

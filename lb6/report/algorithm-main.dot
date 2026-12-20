@@ -1,0 +1,16 @@
+digraph plan {
+graph [bgcolor="white" nodesep=0.32 ranksep=0.32 pad=0.12]
+node [shape=box fontname="DejaVu Sans" fontsize=13 color="#172b40" margin="0.18,0.09"]
+edge [fontname="DejaVu Sans" fontsize=11 arrowsize=0.75 color="#172b40"]
+start [label="Начало" shape=oval]
+end [label="Конец" shape=oval]
+a [shape=box label="Загрузить изображение S в RGB"]
+b [shape=box label="Ввести угол и ось отражения"]
+c [shape=box label="Вычислить матрицу A поворота и отражения"]
+d [shape=box label="Из S получить T по обратной матрице A⁻¹"]
+e [shape=box label="Из T получить восстановленный растр по A"]
+f [shape=box label="Вычислить MAE"]
+g [shape=box label="Из S получить нелинейный результат"]
+h [shape=box label="Вывести и записать три изображения"]
+start -> a -> b -> c -> d -> e -> f -> g -> h -> end
+}

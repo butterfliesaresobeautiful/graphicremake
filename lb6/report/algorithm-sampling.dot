@@ -1,0 +1,24 @@
+digraph plan {
+graph [bgcolor="white" nodesep=0.32 ranksep=0.32 pad=0.12]
+node [shape=box fontname="DejaVu Sans" fontsize=13 color="#172b40" margin="0.18,0.09"]
+edge [fontname="DejaVu Sans" fontsize=11 arrowsize=0.75 color="#172b40"]
+start [label="Начало" shape=oval]
+end [label="Конец" shape=oval]
+a [shape=box label="Создать белый холст размера W × H"]
+b [shape=diamond label="Осталась точка (i, j)?"]
+c [shape=box label="Применить обратное отображение"]
+d [shape=box label="Округлить координаты до (u, v)"]
+e [shape=diamond label="0 ≤ u < W и 0 ≤ v < H?"]
+f [shape=box label="Скопировать RGB из (u, v)"]
+g [shape=box label="Оставить белый цвет"]
+h [shape=box label="Следующий пиксель"]
+start -> a -> b
+b -> end [label="нет"]
+b -> c [label="да"]
+c -> d -> e
+e -> f [label="да"]
+e -> g [label="нет"]
+f -> h
+g -> h
+h -> b
+}

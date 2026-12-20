@@ -1,0 +1,8 @@
+*.tmp
+/dist/
+/output/
+__pycache__/
+
+.venv/
+__pycache__/
+/output/

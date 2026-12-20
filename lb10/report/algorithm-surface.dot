@@ -1,0 +1,16 @@
+digraph plan {
+graph [bgcolor="white" nodesep=0.32 ranksep=0.32 pad=0.12]
+node [shape=box fontname="DejaVu Sans" fontsize=13 color="#172b40" margin="0.18,0.09"]
+edge [fontname="DejaVu Sans" fontsize=11 arrowsize=0.75 color="#172b40"]
+start [label="Начало" shape=oval]
+end [label="Конец" shape=oval]
+a [shape=box label="Задать контрольную сетку, u, v и число интервалов"]
+b [shape=box label="Вычислить веса Бернштейна по u"]
+c [shape=box label="Получить взвешенные суммы по строкам"]
+d [shape=box label="Вычислить точки сетки с весами по v"]
+e [shape=box label="Разделить каждую строку в u"]
+f [shape=box label="Разделить столбцы двух сеток в v"]
+g [shape=box label="Получить четыре участка и S(u, v)"]
+h [shape=box label="Спроецировать вершины и вывести поверхность"]
+start -> a -> b -> c -> d -> e -> f -> g -> h -> end
+}

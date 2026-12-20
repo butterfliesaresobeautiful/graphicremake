@@ -1,0 +1,16 @@
+{
+  "equation": 792,
+  "parametric": 839,
+  "bresenham": 792,
+  "native": 792,
+  "common": 685,
+  "different": 248,
+  "x": 320,
+  "y": 240,
+  "r": 140,
+  "circle": true,
+  "zoom": [
+    418,
+    339
+  ]
+}

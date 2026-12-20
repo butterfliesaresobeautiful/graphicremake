@@ -1,0 +1,25 @@
+digraph plan {
+graph [bgcolor="white" nodesep=0.32 ranksep=0.19 pad=0.12]
+node [shape=box fontname="DejaVu Sans" height=0.26 fontsize=15 color="#172b40" margin="0.14,0.04"]
+edge [fontname="DejaVu Sans" fontsize=13 arrowsize=0.75 color="#172b40"]
+start [label="Начало" shape=oval]
+end [label="Конец" shape=oval]
+a [shape=box label="Выбрать способ построения"]
+b [shape=box label="Задать вершины и параметры"]
+c [shape=diamond label="Данные корректны?"]
+d [shape=diamond label="Выбран метод Безье?"]
+e [shape=box label="Построить поверхность Безье"]
+f [shape=box label="Выполнить шаги Ду–Сабина"]
+g [shape=box label="Спроецировать поверхность и выбранные сетки"]
+h [shape=diamond label="Изменить данные?"]
+start -> a -> b -> c
+c -> b [label="нет"]
+c -> d [label="да"]
+d -> e [label="да"]
+d -> f [label="нет"]
+e -> g
+f -> g
+g -> h
+h -> b [label="да"]
+h -> end [label="нет"]
+}

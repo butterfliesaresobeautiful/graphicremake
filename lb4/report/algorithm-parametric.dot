@@ -1,0 +1,18 @@
+digraph plan {
+graph [bgcolor="white" nodesep=0.32 ranksep=0.32 pad=0.12]
+node [shape=box fontname="DejaVu Sans" fontsize=13 color="#172b40" margin="0.18,0.09"]
+edge [fontname="DejaVu Sans" fontsize=11 arrowsize=0.75 color="#172b40"]
+start [label="Начало" shape=oval]
+end [label="Конец" shape=oval]
+a [shape=box label="t = α"]
+b [shape=diamond label="t < β?"]
+c [shape=box label="x = cx + R cos t, y = cy + R sin t"]
+d [shape=box label="Округлить координаты, вывести точку"]
+e [shape=box label="t = t + 1/R"]
+f [shape=box label="Вывести конечную точку при t = β"]
+start -> a -> b
+b -> c [label="да"]
+c -> d -> e -> b
+b -> f [label="нет"]
+f -> end
+}

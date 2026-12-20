@@ -1,0 +1,17 @@
+digraph plan {
+graph [bgcolor="white" nodesep=0.32 ranksep=0.32 pad=0.12]
+node [shape=box fontname="DejaVu Sans" fontsize=13 color="#172b40" margin="0.18,0.09"]
+edge [fontname="DejaVu Sans" fontsize=11 arrowsize=0.75 color="#172b40"]
+start [label="Начало" shape=oval]
+end [label="Конец" shape=oval]
+a [shape=box label="x = 0"]
+b [shape=box label="y = round(√(R² − x²))"]
+c [shape=diamond label="x ≤ y?"]
+d [shape=box label="Отразить точку в восьми октантах"]
+e [shape=box label="Оставить точки дуги и перенести к центру"]
+f [shape=box label="x = x + 1"]
+start -> a -> b -> c
+c -> end [label="нет"]
+c -> d [label="да"]
+d -> e -> f -> b
+}

@@ -1,0 +1,27 @@
+digraph plan {
+graph [bgcolor="white" nodesep=0.32 ranksep=0.32 pad=0.12]
+node [shape=box fontname="DejaVu Sans" fontsize=13 color="#172b40" margin="0.18,0.09"]
+edge [fontname="DejaVu Sans" fontsize=11 arrowsize=0.75 color="#172b40"]
+start [label="Начало" shape=oval]
+end [label="Конец" shape=oval]
+a [shape=box label="x = 0, y = R, Δ = 2 − 2R"]
+b [shape=diamond label="x ≤ y?"]
+c [shape=box label="Отразить точку, отобрать дугу"]
+d [shape=box label="d₁ = 2(Δ + y) − 1, d₂ = 2(Δ − x) − 1"]
+e [shape=diamond label="Δ < 0 и d₁ ≤ 0?"]
+f [shape=diamond label="Δ > 0 и d₂ > 0?"]
+g [shape=box label="x = x + 1\nΔ = Δ + 2x + 1"]
+h [shape=box label="y = y − 1\nΔ = Δ − 2y + 1"]
+i [shape=box label="x = x + 1, y = y − 1\nΔ = Δ + 2(x − y)"]
+start -> a -> b
+b -> end [label="нет"]
+b -> c [label="да"]
+c -> d -> e
+e -> g [label="да"]
+e -> f [label="нет"]
+f -> h [label="да"]
+f -> i [label="нет"]
+g -> b
+h -> b
+i -> b
+}

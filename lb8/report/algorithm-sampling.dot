@@ -1,0 +1,28 @@
+digraph plan {
+graph [bgcolor="white" nodesep=0.32 ranksep=0.32 pad=0.12]
+node [shape=box fontname="DejaVu Sans" fontsize=13 color="#172b40" margin="0.18,0.09"]
+edge [fontname="DejaVu Sans" fontsize=11 arrowsize=0.75 color="#172b40"]
+start [label="Начало" shape=oval]
+end [label="Конец" shape=oval]
+a [shape=box label="Определить x, y обратным отображением"]
+b [shape=diamond label="Точка внутри области?"]
+c [shape=box label="Белый фон"]
+d [shape=box label="Вычислить l, k, a, b"]
+e [shape=box label="Округление x, y"]
+f [shape=box label="Сумма по 4 узлам"]
+g [shape=box label="Сумма по 16 узлам"]
+h [shape=box label="Ограничить RGB и округлить"]
+i [shape=box label="Записать три результата"]
+start -> a -> b
+b -> c [label="нет"]
+b -> d [label="да"]
+d -> e
+d -> f
+d -> g
+e -> h
+f -> h
+g -> h
+c -> i
+h -> i
+i -> end
+}

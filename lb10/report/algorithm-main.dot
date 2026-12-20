@@ -1,0 +1,27 @@
+digraph plan {
+graph [bgcolor="white" nodesep=0.32 ranksep=0.32 pad=0.12]
+node [shape=box fontname="DejaVu Sans" fontsize=13 color="#172b40" margin="0.18,0.09"]
+edge [fontname="DejaVu Sans" fontsize=11 arrowsize=0.75 color="#172b40"]
+start [label="Начало" shape=oval]
+end [label="Конец" shape=oval]
+a [shape=box label="Выбрать объект и задать вершины"]
+b [shape=box label="Задать параметры и число интервалов"]
+c [shape=diamond label="Параметры допустимы?"]
+d [shape=diamond label="Выбрана поверхность?"]
+e [shape=box label="Вычислить сетку поверхности"]
+f [shape=box label="Построить сегменты кривой"]
+g [shape=box label="Вывести результат и выбранные слои"]
+h [shape=diamond label="Изменить параметры?"]
+i [shape=box label="Сохранить рисунок по команде"]
+start -> a -> b -> c
+c -> b [label="нет"]
+c -> d [label="да"]
+d -> e [label="да"]
+d -> f [label="нет"]
+e -> g
+f -> g
+g -> h
+h -> a [label="да"]
+h -> i [label="нет"]
+i -> end
+}

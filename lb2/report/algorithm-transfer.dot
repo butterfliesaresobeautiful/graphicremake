@@ -1,0 +1,31 @@
+digraph plan {
+graph [bgcolor="white" nodesep=0.32 ranksep=0.32 pad=0.12]
+node [shape=box fontname="DejaVu Sans" fontsize=13 color="#172b40" margin="0.18,0.09"]
+edge [fontname="DejaVu Sans" fontsize=11 arrowsize=0.75 color="#172b40"]
+start [label="Начало" shape=oval]
+end [label="Конец" shape=oval]
+a [label="Ограничить квадрат поиска холстом"]
+b [shape=diamond label="Есть ещё точка (x, y)?"]
+c [label="d = round(√((x − cx)² + (y − cy)²))\nu = sx + x − cx, v = sy + y − cy"]
+d [shape=diamond label="d < R?"]
+f [shape=diamond label="d = R?"]
+g [shape=diamond label="(u, v) в источнике?"]
+h [label="Копировать RGB"]
+i [label="Записать чёрный"]
+j [label="Отметить границу\nна обоих изображениях"]
+k [shape=point]
+start -> a -> b
+b -> end [label="нет"]
+b -> c [label="да"]
+c -> d
+d -> f [label="нет"]
+d -> g [label="да"]
+g -> h [label="да"]
+g -> i [label="нет"]
+f -> j [label="да"]
+f -> k [label="нет"]
+h -> k
+i -> k
+j -> k
+k -> b
+}

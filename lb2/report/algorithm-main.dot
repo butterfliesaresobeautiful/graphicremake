@@ -1,0 +1,18 @@
+digraph plan {
+graph [bgcolor="white" nodesep=0.32 ranksep=0.32 pad=0.12]
+node [shape=box fontname="DejaVu Sans" fontsize=13 color="#172b40" margin="0.18,0.09"]
+edge [fontname="DejaVu Sans" fontsize=11 arrowsize=0.75 color="#172b40"]
+start [label="Начало" shape=oval]
+end [label="Конец" shape=oval]
+a [shape=parallelogram label="Размеры холста, файл, радиус и центры"]
+b [label="Создать белый холст и прочитать RGB"]
+c [shape=diamond label="Параметры допустимы?"]
+d [label="Выполнить попиксельный перенос"]
+e [label="Определить масштаб и провести оси"]
+f [label="Для x от −2 до 2 вычислить y = x³\nи соединить соседние точки"]
+g [shape=parallelogram label="Вывести результат, сохранить PNG"]
+start -> a -> b -> c
+c -> a [label="нет"]
+c -> d [label="да"]
+d -> e -> f -> g -> end
+}

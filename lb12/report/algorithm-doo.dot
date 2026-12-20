@@ -1,0 +1,19 @@
+digraph plan {
+graph [bgcolor="white" nodesep=0.32 ranksep=0.19 pad=0.12]
+node [shape=box fontname="DejaVu Sans" height=0.26 fontsize=15 color="#172b40" margin="0.14,0.04"]
+edge [fontname="DejaVu Sans" fontsize=13 arrowsize=0.75 color="#172b40"]
+start [label="Начало" shape=oval]
+end [label="Конец" shape=oval]
+a [shape=box label="Задать сетку и число разбиений"]
+b [shape=box label="Найти центры граней и середины рёбер"]
+c [shape=box label="Вычислить точку Q для каждого угла грани"]
+d [shape=box label="Соединить точки каждой грани по порядку"]
+e [shape=box label="Соединить соседние точки вокруг вершин"]
+f [shape=box label="Составить сетку из полученных граней"]
+g [shape=diamond label="Нужен следующий шаг?"]
+h [shape=box label="Показать выбранный этап и координаты"]
+start -> a -> b -> c -> d -> e -> f -> g
+g -> b [label="да"]
+g -> h [label="нет"]
+h -> end
+}

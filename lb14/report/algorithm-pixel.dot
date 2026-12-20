@@ -1,0 +1,23 @@
+digraph plan {
+graph [bgcolor="white" nodesep=0.32 ranksep=0.21 pad=0.12]
+node [shape=box fontname="DejaVu Sans" height=0.26 fontsize=15 color="#172b40" margin="0.14,0.04"]
+edge [fontname="DejaVu Sans" fontsize=13 arrowsize=0.75 color="#172b40"]
+start [label="Начало" shape=oval]
+end [label="Конец" shape=oval]
+a [shape=box label="Найти пересечения строк с контуром грани"]
+b [shape=diamond label="Остались покрытые пиксели?"]
+c [shape=box label="Вычислить z в центре очередного пикселя"]
+d [shape=diamond label="z ≥ Z[j, i]?"]
+e [shape=box label="Записать z, цвет и номера тела и грани"]
+f [shape=box label="Сохранить прежние значения"]
+g [shape=box label="Для выбранного пикселя записать ход сравнения"]
+start -> a -> b
+b -> c [label="да"]
+c -> d
+d -> e [label="да"]
+d -> f [label="нет"]
+e -> g
+f -> g
+g -> b
+b -> end [label="нет"]
+}

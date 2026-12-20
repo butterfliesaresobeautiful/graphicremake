@@ -1,0 +1,22 @@
+digraph plan {
+graph [bgcolor="white" nodesep=0.32 ranksep=0.21 pad=0.12]
+node [shape=box fontname="DejaVu Sans" height=0.26 fontsize=15 color="#172b40" margin="0.14,0.04"]
+edge [fontname="DejaVu Sans" fontsize=13 arrowsize=0.75 color="#172b40"]
+start [label="Начало" shape=oval]
+end [label="Конец" shape=oval]
+a [shape=box label="Задать положения тел и масштаб"]
+b [shape=box label="Построить вершины и грани трёх тел"]
+c [shape=box label="Спроецировать вершины на экран"]
+d [shape=box label="Заполнить кадр фоном, Z-буфер значением −∞"]
+e [shape=diamond label="Остались грани?"]
+f [shape=box label="Растеризовать грань\nи сравнить глубины"]
+g [shape=box label="Вывести кадр и сравнения\nдля выбранного пикселя"]
+h [shape=diamond label="Изменились параметры?"]
+start -> a -> b -> c -> d -> e
+e -> f [label="да"]
+f -> e
+e -> g [label="нет"]
+g -> h
+h -> a [label="да"]
+h -> end [label="нет"]
+}
